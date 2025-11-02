@@ -1,0 +1,1426 @@
+
+<style>
+  :host { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; color:#222; }
+  * { box-sizing: inherit; }
+  a { color: #137; text-decoration: none; }
+  .topbar { background:rgb(8, 96, 228); color:#fff; font-size:0.875rem; padding:8px 16px; text-align:center; }
+
+  /* header with logo left and large ad area on right */
+  .header-wrap { border-bottom:1px solid #e5e5e5; background:#fff; }
+  .header-inner { max-width:1180px; margin:0 auto; padding:12px 14px; display:flex; align-items:center; gap:16px; }
+  .logo { display:flex; align-items:center; gap:12px; }
+  .logo img { display:block; height:54px; width:auto; object-fit:contain; }
+  .logo .brand { font-weight:700; font-size:1.05rem; color:#0a3; }
+  .logo .tag { font-size:0.78rem; color:#666; }
+
+  .header-ad { margin-left:auto; display:flex; align-items:center; }
+  .ad-box {
+    background: #f6fbff;
+    border-radius:8px;
+    border:1px solid #e6eefc;
+    padding:14px 18px;
+    min-width:420px;
+    box-shadow:0 1px 2px rgba(0,0,0,0.03);
+  }
+  .ad-title { font-weight:700; color:#0a3; font-size:1rem; margin-bottom:6px; text-align:center; }
+  .ad-link { display:block; text-align:center; color:#0b57d0; font-weight:700; text-decoration:underline; margin-bottom:6px; }
+  .ad-sub { font-size:0.9rem; color:#111; text-align:center; font-weight:600; }
+
+  /* nav below header */
+  .nav { max-width:1180px; margin:6px auto 0; padding:8px 14px; display:flex; gap:12px; align-items:center; font-size:0.95rem; }
+  .nav a { color:#333; padding:6px 8px; border-radius:4px; }
+  .nav a:hover { background:#f2f2f2; }
+
+  /* rest kept from original */
+  .container { max-width:1180px; margin:18px auto; padding:0 14px; }
+  .layout { display:grid; grid-template-columns: 1fr 260px; gap:18px; align-items:start; }
+  .cards { display:grid; grid-template-columns: repeat(2,1fr); gap:16px; }
+  .card { background:#fff; border:1px solid #e6e6e6; padding:14px; border-radius:4px; box-shadow:0 1px 0 rgba(0,0,0,0.02); }
+  .card h3 { margin:0 0 10px 0; font-size:1rem; color:#0a3; }
+  .card .small { font-size:0.85rem; color:#666; }
+  .full { grid-column: 1 / -1; }
+  .sidebar { display:flex; flex-direction:column; gap:12px; }
+  .ad { background:#f7f7f7; border:1px dashed #ddd; padding:12px; text-align:center; border-radius:4px; font-size:0.9rem; color:#333; }
+  footer { background:#fafafa; border-top:1px solid #eaeaea; margin-top:28px; padding:22px 0; font-size:0.9rem; }
+  .footer-grid { max-width:1180px; margin:0 auto; display:grid; grid-template-columns: repeat(4,1fr); gap:12px; padding:0 14px; }
+  .footer-grid h4 { margin:0 0 8px 0; font-size:0.95rem; color:#111; }
+  .footer-grid p, .footer-grid a { color:#666; margin:0 0 6px 0; display:block; }
+
+  @media (max-width: 1100px) {
+    .ad-box { min-width:300px; }
+  }
+  @media (max-width: 900px) {
+    .header-inner { flex-direction:column; align-items:flex-start; gap:10px; }
+    .header-ad { width:100%; margin-left:0; }
+    .ad-box { width:100%; min-width:0; text-align:left; padding:12px; }
+    .nav { padding-left:14px; padding-right:14px; }
+  }
+</style>
+
+<!-- top small announcement -->
+<div class="topbar">Angel One • Trade ₹20 (Free Delivery) · Free Delivery, Others & Flat ₹15</div>
+
+<!-- header: logo left, large ad right -->
+<div class="header-wrap">
+  <div class="header-inner">
+    <div class="logo" role="banner">
+      <img src="app/assets/Logo.png" alt="IPO Watch Logo" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand">My IPO Watch</div>
+        <div class="tag">IPO | BROKER COMPARISON | CITY INFO</div>
+      </div>
+    </div>
+
+    <div class="header-ad" role="complementary" aria-label="Top promotion">
+      <div class="ad-box" role="link" tabindex="0">
+        <a class="ad-link" href="https://ushoppingin.wordpress.com/" target="_blank" rel="noopener">Display the ads here</a>
+        <div style="text-align:center;color:#3a8a3a;font-weight:700;margin-bottom:6px;"><span style="color:#0b57d0">https://ushoppingin.wordpress.com/</span></div>
+        <div class="ad-sub">Free Account Opening | Trading less Brokerage  charges</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Angular-friendly main nav (replace $SELECTION_PLACEHOLDER$ with this) -->
+<nav class="main-nav" role="navigation" aria-label="Main navigation">
+  <style>
+    .main-nav { background:#4b4b4b; color:#fff; box-shadow:0 1px 0 rgba(0,0,0,0.15); }
+    .main-nav .nav-inner { max-width:1180px; margin:0 auto; padding:8px 14px; display:flex; align-items:center; gap:12px; }
+    .nav-left { display:flex; align-items:center; gap:8px; }
+    .nav-btn { background:transparent; border:0; color:inherit; padding:6px; display:inline-flex; align-items:center; justify-content:center; border-radius:4px; cursor:pointer; }
+    .nav-btn:hover { background:rgba(255,255,255,0.04); }
+    .hamburger svg rect { fill:#fff; }
+    .home svg path { fill:#fff; }
+
+    .nav-list { list-style:none; margin:0; padding:0; display:flex; gap:6px; align-items:center; }
+    .nav-item { position:relative; }
+    .nav-link {
+      display:inline-flex; align-items:center; gap:6px;
+      background:transparent; color:#fff; border:0; padding:8px 10px; border-radius:4px; cursor:pointer; font-weight:600; font-size:0.95rem;
+    }
+    .nav-link .caret { font-size:0.8rem; opacity:0.85; margin-left:4px; }
+    .nav-item.active .nav-link,
+    .nav-item.open .nav-link { background:#000; color:#fff; box-shadow:0 1px 0 rgba(0,0,0,0.3); }
+
+    .dropdown {
+      position:absolute; top:100%; left:0; background:#fff; color:#222; min-width:160px; border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      margin-top:8px; padding:6px 0; z-index:60; list-style:none;
+    }
+    .dropdown-link { display:block; padding:8px 12px; color:#222; text-decoration:none; font-size:0.9rem; }
+    .dropdown-link:hover { background:#f2f2f2; }
+
+    .nav-right { margin-left:auto; display:flex; gap:6px; align-items:center; }
+    .icon-btn { background:transparent; border:1px solid rgba(255,255,255,0.08); color:#fff; padding:8px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .icon-btn:hover { background:rgba(255,255,255,0.04); }
+
+    @media (max-width: 800px) {
+      .nav-list { display:none; }
+      .nav-right { gap:4px; }
+      .ad-hide { display:none; }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <div class="nav-left" role="toolbar">
+      <!-- hamburger -->
+      <button class="nav-btn hamburger" aria-label="Open menu" (click)="toggleMenu()">
+        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false">
+          <rect y="0" width="20" height="2" rx="1"></rect>
+          <rect y="6" width="20" height="2" rx="1"></rect>
+          <rect y="12" width="20" height="2" rx="1"></rect>
+        </svg>
+      </button>
+
+      <!-- home -->
+      <a class="nav-btn home" routerLink="/" aria-label="Home">
+        <svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+          <path d="M12 3l9 8h-3v9h-12v-9h-3z"></path>
+        </svg>
+      </a>
+
+      <!-- nav items -->
+      <ul class="nav-list" role="menubar">
+        <li class="nav-item" role="none">
+          <button class="nav-link" role="menuitem">
+            IPO <span class="caret" aria-hidden="true">▾</span>
+          </button>
+        </li>
+        <li class="nav-item" role="none">
+          <button class="nav-link" role="menuitem">
+            SME IPO <span class="caret" aria-hidden="true">▾</span>
+          </button>
+        </li>
+        <li class="nav-item" role="none">
+          <button class="nav-link" role="menuitem">
+            BROKER REVIEWS <span class="caret" aria-hidden="true">▾</span>
+          </button>
+        </li>
+        <li class="nav-item" role="none">
+          <button class="nav-link" role="menuitem">
+            STOCK MARKET <span class="caret" aria-hidden="true">▾</span>
+          </button>
+        </li>
+        <li class="nav-item" role="none">
+          <button class="nav-link" role="menuitem">
+            NRI <span class="caret" aria-hidden="true">▾</span>
+          </button>
+        </li>
+        <li class="nav-item" role="none">
+          <button class="nav-link" role="menuitem">
+            CITY INFO <span class="caret" aria-hidden="true">▾</span>
+          </button>
+        </li>
+        <li class="nav-item" role="none">
+          <button class="nav-link" role="menuitem">
+            NEWS <span class="caret" aria-hidden="true">▾</span>
+          </button>
+        </li>
+            </ul>
+          </div>
+
+    <!-- right-side quick icons -->
+    <div class="nav-right" role="toolbar" aria-label="Quick actions">
+      <button class="icon-btn" aria-label="Sign in / Account" (click)="openAccount()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3" fill="currentColor"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="currentColor"/></svg>
+      </button>
+
+      <button class="icon-btn" aria-label="Toggle theme" (click)="toggleTheme()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor"/></svg>
+      </button>
+
+      <button class="icon-btn" aria-label="Messages" (click)="openMessages()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 6H3v10h4l3 3 3-3h8z" fill="currentColor"/></svg>
+      </button>
+
+      <button class="icon-btn" aria-label="Search" (click)="focusSearch()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 21l-4.35-4.35M10.5 18A7.5 7.5 0 1010.5 3a7.5 7.5 0 000 15z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      </button>
+
+      <button class="icon-btn" aria-label="Share" (click)="share()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12v7h16v-7M12 3v14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Notes:
+  - In the component TS provide `navItems: { label: string, children?: {label:string,link:string}[], open?: boolean }[]`.
+  - Implement toggleMenu(), toggleDropdown(index), toggleTheme(), openAccount(), openMessages(), focusSearch(), share() in the component.
+  - Add CSS to match the dark horizontal bar and spacing shown in the image (use existing style block or a new one). -->
+
+<!-- ...existing code... -->
+<main class="container" role="main">
+  <div class="layout">
+    <!-- Left main content -->
+    <section class="left">
+      <!-- top two columns: list boxes -->
+      <div class="cards">
+        <div class="card">
+          <h3>Top Share Broker Reviews</h3>
+          <ul style="list-style:none; margin:0; padding:0;">
+            <li style="margin-bottom:8px;">
+              <a href="#" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>▶ Zerodha</span>
+                <span style="color:#666">(₹20/trade)</span>
+              </a>
+            </li>
+            <li style="margin-bottom:8px;">
+              <a href="#" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>▶ Angel One</span>
+                <span style="color:#666">(₹20/trade)</span>
+              </a>
+            </li>
+            <li style="margin-bottom:8px;">
+              <a href="#" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>▶ Kotak Securities</span>
+              </a>
+            </li>
+            <li style="margin-bottom:8px;">
+              <a href="#" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>▶ Upstox</span>
+                <span style="color:#666">(Flat ₹20/trade)</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" style="display:flex; justify-content:space-between; align-items:center; color:#d32f2f; font-weight:600;">
+                <span>▶ ProStocks</span>
+                <span>(Unlimited Trades @ ₹899)</span>
+              </a>
+            </li>
+          </ul>
+          <div style="margin-top:10px;">
+            <img src="app/assets/broker-banner.png" alt="Trading illustration" 
+                 style="width:100%; height:auto; border-radius:4px;"
+                 onerror="this.style.display='none'">
+          </div>
+        </div>
+
+        <div class="card ipo-panel" style="padding:14px;">
+          <h3 style="margin-bottom:6px;">Initial Public Offer (IPO)</h3>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <!-- left: list with yellow triangle bullets -->
+            <ul style="list-style:none;margin:0;padding:0;color:#444;flex:1;">
+              <li style="display:flex;align-items:center;gap:10px;margin:8px 0;">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                  <polygon points="0,1 9,6 0,11" fill="#f4b400"></polygon>
+                </svg>
+                <span>Current IPO List</span>
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;margin:8px 0;">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                  <polygon points="0,1 9,6 0,11" fill="#f4b400"></polygon>
+                </svg>
+                <span>IPO Subscription</span>
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;margin:8px 0;">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                  <polygon points="0,1 9,6 0,11" fill="#f4b400"></polygon>
+                </svg>
+                <span>IPO Reviews</span>
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;margin:8px 0;">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                  <polygon points="0,1 9,6 0,11" fill="#f4b400"></polygon>
+                </svg>
+                <span>IPO Performance</span>
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;margin:8px 0;">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                  <polygon points="0,1 9,6 0,11" fill="#f4b400"></polygon>
+                </svg>
+                <span>IPO Calendar</span>
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;margin:8px 0;">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                  <polygon points="0,1 9,6 0,11" fill="#f4b400"></polygon>
+                </svg>
+                <span>IPO Reports (Historic)</span>
+              </li>
+            </ul>
+
+            <!-- right: simple illustrative SVG (flag + rising bars) -->
+            <div style="flex-shrink:0;width:140px;display:flex;align-items:center;justify-content:center;">
+              <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+                <!-- flag pole -->
+                <rect x="20" y="8" width="6" height="64" rx="3" fill="#7f7f7f"/>
+                <rect x="18" y="72" width="10" height="6" rx="2" fill="#9b9b9b"/>
+                <!-- flag with IPO -->
+                <path d="M26 12 h30 l10 8 -10 8 h-30 z" fill="#3b82f6" />
+                <text x="38" y="26" font-size="10" fill="#fff" font-weight="700">IPO</text>
+
+                <!-- bars -->
+                <rect x="68" y="48" width="8" height="22" fill="#6fcf97" rx="1"/>
+                <rect x="80" y="38" width="8" height="32" fill="#57b86b" rx="1"/>
+                <rect x="92" y="28" width="8" height="42" fill="#2f9c3f" rx="1"/>
+                <rect x="104" y="18" width="8" height="52" fill="#2e8f3a" rx="1"/>
+
+                <!-- rising arrow -->
+                <path d="M72 46 C86 32,100 24,114 12" stroke="#3db24a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <polygon points="112,12 118,14 116,8" fill="#3db24a"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>IPO 2025 List (Mainboard)</h3>
+          
+
+          <table style="width:100%;font-size:0.9rem;margin-top:10px;border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left;padding:10px;border-top:1px solid #eee;background:#f6f7f8;font-weight:700">Issuer Company</th>
+                <th scope="col" style="padding:10px;border-top:1px solid #eee;background:#f6f7f8;font-weight:700;text-align:right">Open</th>
+                <th scope="col" style="padding:10px;border-top:1px solid #eee;background:#f6f7f8;font-weight:700;text-align:right">Close</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr style="background:#fff">
+                <td style="padding:10px;border-top:1px solid #f0f0f0">Orkla India</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">29 Oct</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">31 Oct</td>
+              </tr>
+
+              <tr style="background:#fafafa">
+                <td style="padding:10px;border-top:1px solid #f0f0f0">Midwest</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">15 Oct</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">17 Oct</td>
+              </tr>
+
+              <tr style="background:#fff">
+                <td style="padding:10px;border-top:1px solid #f0f0f0">Canara HSBC Life Insurance Co.</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">10 Oct</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">14 Oct</td>
+              </tr>
+
+              <tr style="background:#fafafa">
+                <td style="padding:10px;border-top:1px solid #f0f0f0">Canara Robeco Asset Management Co.</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">09 Oct</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">13 Oct</td>
+              </tr>
+
+              <tr style="background:#fff">
+                <td style="padding:10px;border-top:1px solid #f0f0f0">Rubicon Research</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">09 Oct</td>
+                <td style="padding:10px;border-top:1px solid #f0f0f0;text-align:right">13 Oct</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="text-align:right;margin-top:10px">
+            <a href="#" style="font-size:0.88rem;color:#0b57d0;text-decoration:underline">More Mainline IPO ...</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>SME IPO 2025 List</h3>
+          
+
+          <table style="width:100%; font-size:0.9rem; margin-top:10px; border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left; padding:10px; border-top:1px solid #eee; background:#f6f7f8; font-weight:700">Issuer Company</th>
+                <th scope="col" style="padding:10px; border-top:1px solid #eee; background:#f6f7f8; font-weight:700; text-align:right">Open</th>
+                <th scope="col" style="padding:10px; border-top:1px solid #eee; background:#f6f7f8; font-weight:700; text-align:right">Close</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr style="background:#f6f6f6">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Shipwaves Online</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right"></td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right"></td>
+              </tr>
+
+              <tr style="background:#fff">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Riddhi Display Equipments</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right"></td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right"></td>
+              </tr>
+
+              <tr style="background:#f6f6f6">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Shreeji Global FMCG</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">04 Nov</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">07 Nov</td>
+              </tr>
+
+              <tr style="background:#fff">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Safecure Services</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">29 Oct</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">31 Oct</td>
+              </tr>
+
+              <tr style="background:#f6f6f6">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Game Changers Texfab</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">28 Oct</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">30 Oct</td>
+              </tr>
+
+              <tr style="background:#fff">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Jayesh Logistics</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">27 Oct</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">29 Oct</td>
+              </tr>
+
+              <tr style="background:#f6f6f6">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Sihora Industries</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">10 Oct</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">14 Oct</td>
+              </tr>
+
+              <tr style="background:#fff">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">SK Minerals &amp; Additives</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">10 Oct</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">14 Oct</td>
+              </tr>
+
+              <tr style="background:#f6f6f6">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Mittal Sections</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">07 Oct</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">09 Oct</td>
+              </tr>
+
+              <tr style="background:#fff">
+                <td style="padding:10px; border-top:1px solid #f0f0f0">Shlokka Dyes</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">30 Sep</td>
+                <td style="padding:10px; border-top:1px solid #f0f0f0; text-align:right">14 Oct</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="text-align:right; margin-top:10px">
+            <a href="#" style="font-size:0.88rem; color:#0b57d0; text-decoration:underline">More SME IPO ...</a>
+          </div>
+        </div>
+
+        <div class="card full">
+          <h3>Upcoming Mainboard IPOs (Filed with SEBI)</h3>
+          <style>
+            /* local styles to match the provided image */
+            .ipo-upcoming { width:100%; margin-top:10px; border-collapse:collapse; font-size:0.95rem; }
+            .ipo-upcoming th, .ipo-upcoming td { padding:10px; border-top:1px solid #eee; vertical-align:middle; }
+            .ipo-upcoming thead th { background:#f6f7f8; font-weight:700; text-align:left; }
+            .ipo-upcoming th.date, .ipo-upcoming td.date { text-align:right; width:84px; white-space:nowrap; }
+            .ipo-upcoming th.status, .ipo-upcoming td.status { text-align:center; width:320px; }
+            .ipo-upcoming tbody tr:nth-child(odd) { background:#fff; }
+            .ipo-upcoming tbody tr:nth-child(even) { background:#fafafa; }
+            .ipo-upcoming .company { padding-right:12px; }
+            .ipo-more { text-align:center; margin-top:12px; }
+            .ipo-more a { color:#0b57d0; text-decoration:underline; font-size:0.95rem; }
+          </style>
+
+          <table class="ipo-upcoming" aria-describedby="upcoming-ipo-desc">
+            <thead>
+              <tr>
+                <th scope="col" class="company">Company Name</th>
+                <th scope="col" class="status">Status</th>
+                <th scope="col" class="date">Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td class="company">Aggcon Equipments International</td>
+                <td class="status">SEBI approval received</td>
+                <td class="date">17 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Safex Chemicals</td>
+                <td class="status">SEBI approval received</td>
+                <td class="date">17 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Sify Infinit Spaces</td>
+                <td class="status">Filed with SEBI</td>
+                <td class="date">16 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Duroflex</td>
+                <td class="status">Filed with SEBI</td>
+                <td class="date">15 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Asset Reconstruction</td>
+                <td class="status">SEBI approval received</td>
+                <td class="date">14 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Prasol Chemicals</td>
+                <td class="status">Filed with SEBI</td>
+                <td class="date">14 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Sudeep Pharma</td>
+                <td class="status">SEBI approval received</td>
+                <td class="date">13 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Rayzon Solar</td>
+                <td class="status">SEBI approval received</td>
+                <td class="date">13 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Integris Medtech</td>
+                <td class="status">Filed with SEBI</td>
+                <td class="date">09 Oct</td>
+              </tr>
+
+              <tr>
+                <td class="company">Amir Chand Jagdish Kumar</td>
+                <td class="status">SEBI approval received</td>
+                <td class="date">08 Oct</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="ipo-more">
+            <a href="#" aria-label="More Upcoming Mainline IPOs">More Upcoming Mainline IPO ...</a>
+          </div>
+        </div>
+
+        <!-- Rights Issue and NCD Issue cards (side-by-side) -->
+        <style>
+          /* local styles to match the image */
+          .small-table { width:100%; border-collapse:collapse; font-size:0.95rem; margin-top:10px; }
+          .small-table thead th { background:#f6f7f8; font-weight:700; padding:10px; text-align:left; border-top:1px solid #eee; }
+          .small-table td { padding:10px; border-top:1px solid #f0f0f0; vertical-align:middle; }
+          .small-table tbody tr:nth-child(odd) { background:#fff; }
+          .small-table tbody tr:nth-child(even) { background:#fafafa; }
+          .rights-tabs { display:flex; gap:12px; align-items:center; margin-top:6px; border-bottom:1px solid #e9e9e9; padding-bottom:10px; }
+          .rights-tabs button { background:transparent; border:0; padding:6px 8px; color:#137; font-weight:600; cursor:pointer; }
+          .rights-tabs button.active { color:#0a3; border-bottom:2px solid #0a3; padding-bottom:4px; }
+          .card .more-link { text-align:right; margin-top:10px; font-size:0.88rem; }
+          .highlight-green { background:#dff4de; } /* NCD first row highlight */
+        </style>
+
+        <div class="card" aria-labelledby="rights-title">
+          <h3 id="rights-title">Rights Issue 2025</h3>
+
+          <!-- small tab UI (non-functional static) -->
+          <div class="rights-tabs" role="tablist" aria-label="Rights tabs">
+            <button class="active" role="tab" aria-selected="true">Upcoming</button>
+            <button role="tab" aria-selected="false">Live</button>
+          </div>
+
+          <table class="small-table" aria-describedby="rights-desc">
+            <thead>
+              <tr>
+                <th scope="col">Issuer Company</th>
+                <th scope="col" style="width:84px; text-align:right;">Record</th>
+                <th scope="col" style="width:84px; text-align:right;">Open</th>
+                <th scope="col" style="width:84px; text-align:right;">Renunciation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Covidh Technologies Ltd</td>
+                <td style="text-align:right;">24 Oct</td>
+                <td style="text-align:right;">03 Nov</td>
+                <td style="text-align:right;">10 Nov</td>
+              </tr>
+              <tr>
+                <td>U. H. Zaveri Ltd</td>
+                <td style="text-align:right;">03 Oct</td>
+                <td style="text-align:right;">30 Oct</td>
+                <td style="text-align:right;">10 Nov</td>
+              </tr>
+              <tr>
+                <td>Delphi World Money Limited</td>
+                <td style="text-align:right;">14 Oct</td>
+                <td style="text-align:right;">27 Oct</td>
+                <td style="text-align:right;">07 Nov</td>
+              </tr>
+              <tr>
+                <td>Star Housing Finance Ltd</td>
+                <td style="text-align:right;">30 Sep</td>
+                <td style="text-align:right;">27 Oct</td>
+                <td style="text-align:right;">03 Nov</td>
+              </tr>
+              <tr>
+                <td>Mangalam Industrial Finance Ltd</td>
+                <td style="text-align:right;">23 Sep</td>
+                <td style="text-align:right;">27 Oct</td>
+                <td style="text-align:right;">07 Nov</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="more-link">
+            <a href="#" style="color:#0b57d0; text-decoration:underline;">More Rights Issues …</a>
+          </div>
+        </div>
+
+        <div class="card" aria-labelledby="ncd-title">
+          <h3 id="ncd-title">NCD Issue 2025</h3>
+
+          <table class="small-table" aria-describedby="ncd-desc">
+            <thead>
+              <tr>
+                <th scope="col">Issuer Company</th>
+                <th scope="col" style="width:84px; text-align:right;">Open</th>
+                <th scope="col" style="width:84px; text-align:right;">Close</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-green">
+                <td>Chemmanur Credits and Investments Limited</td>
+                <td style="text-align:right;">17 Oct</td>
+                <td style="text-align:right;">03 Nov</td>
+              </tr>
+              <tr>
+                <td>SMC Global Securities Ltd.</td>
+                <td style="text-align:right;">16 Oct</td>
+                <td style="text-align:right;">24 Oct</td>
+              </tr>
+              <tr>
+                <td>Indel Money Ltd.</td>
+                <td style="text-align:right;">13 Oct</td>
+                <td style="text-align:right;">24 Oct</td>
+              </tr>
+              <tr>
+                <td>Surat Municipal Corporation</td>
+                <td style="text-align:right;">06 Oct</td>
+                <td style="text-align:right;">09 Oct</td>
+              </tr>
+              <tr>
+                <td>Capri Global Capital Limited</td>
+                <td style="text-align:right;">30 Sep</td>
+                <td style="text-align:right;">07 Oct</td>
+              </tr>
+              <tr>
+                <td>Edelweiss Financial Services Ltd.</td>
+                <td style="text-align:right;">24 Sep</td>
+                <td style="text-align:right;">30 Sep</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="more-link">
+            <a href="#" style="color:#0b57d0; text-decoration:underline;">More NCD Public Issues …</a>
+          </div>
+        </div>
+
+        <div class="card broker-card">
+          <h3>Stock Broker Reviews India</h3>
+          <style>
+            /* local styles scoped to this card */
+            .broker-card { padding:12px 14px; }
+            .broker-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.95rem; }
+            .broker-table thead th {
+              text-align:left; font-weight:700; background:#fafafa; padding:12px 10px; border-top:1px solid #eee;
+            }
+            .broker-table td { padding:12px 10px; border-top:1px solid #f0f0f0; vertical-align:middle; color:#222; }
+            .broker-table td .name { display:block; font-weight:600; color:#0b57d0; margin-bottom:8px; }
+            .broker-table td .note { color:#666; font-weight:600; }
+            .broker-table tbody tr.row-yellow { background:#fbf9d8; }
+            .broker-table tbody tr.row-gray { background:#f4f4f4; }
+            .open-btn {
+              display:inline-block; padding:6px 10px; border-radius:6px; font-size:0.85rem; color:#fff;
+              text-decoration:none; border:0; cursor:pointer; box-shadow:0 1px 0 rgba(0,0,0,0.06);
+            }
+            .btn-blue { background:#1672ff; }
+            .btn-green { background:#198a58; }
+            .broker-table td.actions { width:160px; }
+            .broker-table td.center { text-align:center; }
+            .broker-footer { text-align:right; margin-top:10px; }
+            .broker-footer a { color:#0b57d0; text-decoration:underline; font-size:0.92rem; }
+            @media (max-width:820px){
+              .broker-table thead { display:none; }
+              .broker-table, .broker-table tbody, .broker-table tr, .broker-table td { display:block; width:100%; }
+              .broker-table td { padding:10px 8px; border-top:1px solid #eee; }
+              .broker-table td.actions { text-align:left; margin-top:8px; }
+            }
+          </style>
+
+          <table class="broker-table" role="table" aria-label="Stock broker comparison">
+            <thead>
+              <tr>
+                <th scope="col">Broker</th>
+                <th scope="col">Delivery Brokerage</th>
+                <th scope="col" style="text-align:right">Acct Opening</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-yellow">
+                <td>
+                  <span class="name">Zerodha</span>
+                  <a class="open-btn btn-blue" href="#" role="button" aria-label="Open Zerodha account">Open Account</a>
+                </td>
+                <td class="note">Rs 0 (Free)</td>
+                <td class="center note">Rs 0</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="name" style="color:#222">Angel One</span>
+                  <a class="open-btn btn-blue" href="#" role="button" aria-label="Open Angel One account">Open Account</a>
+                </td>
+                <td class="note">Rs 20 per executed order</td>
+                <td class="center note">Rs 0 (Free)</td>
+              </tr>
+
+              <tr class="row-gray">
+                <td>
+                  <span class="name" style="color:#222">Upstox</span>
+                  <a class="open-btn btn-green" href="#" role="button" aria-label="Open Upstox account">Open Account</a>
+                </td>
+                <td class="note">Rs 20 per executed order or 2.5% whichever is low</td>
+                <td class="center note">Rs 0 (Free)</td>
+              </tr>
+
+              <tr class="row-yellow">
+                <td>
+                  <span class="name" style="color:#222">Prostocks</span>
+                  <a class="open-btn btn-green" href="#" role="button" aria-label="Open Prostocks account">Open Account</a>
+                </td>
+                <td class="note">Rs 0 (Free)</td>
+                <td class="center note">Rs 0 (Free)</td>
+              </tr>
+
+              <tr class="row-gray">
+                <td>
+                  <span class="name" style="color:#222">Paytm Money</span>
+                  <a class="open-btn btn-green" href="#" role="button" aria-label="Open Paytm Money account">Open Account</a>
+                </td>
+                <td class="note">Rs 20 per executed order or 2.5% whichever is low</td>
+                <td class="center note">Rs 0 (Free)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="broker-footer">
+            <a href="#" aria-label="Top 10 discount brokers">Top 10 Discount Brokers ...</a>
+          </div>
+        </div>
+        <div class="card full-service-card" aria-labelledby="fullservice-title">
+          <h3 id="fullservice-title">Full-service Brokers Review</h3>
+
+          <style>
+            /* Scoped styles to match the provided image */
+            .full-service-card { padding:12px 14px; }
+            .full-service-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.95rem; }
+            .full-service-table thead th {
+              text-align:left; font-weight:700; background:#fafafa; padding:12px 10px; border-top:1px solid #eee;
+            }
+            .full-service-table th.acct, .full-service-table td.acct { text-align:center; width:160px; }
+            .full-service-table th.amc, .full-service-table td.amc { text-align:right; width:180px; white-space:nowrap; }
+
+            .full-service-table td { padding:12px 10px; border-top:1px solid #f0f0f0; vertical-align:middle; color:#222; }
+            .broker-cell { display:flex; align-items:center; gap:12px; }
+            .broker-info { display:block; }
+            .broker-name { font-weight:700; color:#111; display:block; margin-bottom:6px; font-size:1rem; }
+            .open-pill {
+              display:inline-block; padding:6px 10px; border-radius:6px; font-size:0.85rem; color:#fff;
+              text-decoration:none; border:0; cursor:pointer; box-shadow:0 1px 0 rgba(0,0,0,0.06);
+            }
+            .btn-green { background:#198a58; }
+            .btn-blue { background:#1672ff; }
+            .btn-cyan { background:#00c2d1; color:#052; } /* small cyan style like image */
+
+            .row-yellow { background:#fbf9d8; }
+            .row-gray { background:#f4f4f4; }
+
+            .muted { color:#666; font-weight:600; font-size:0.95rem; }
+
+            .full-service-footer { text-align:right; margin-top:10px; }
+            .full-service-footer a { color:#0b57d0; text-decoration:underline; font-size:0.95rem; }
+
+            @media (max-width:820px){
+              .full-service-table thead { display:none; }
+              .full-service-table, .full-service-table tbody, .full-service-table tr, .full-service-table td { display:block; width:100%; }
+              .full-service-table td { padding:10px 8px; border-top:1px solid #eee; }
+              .full-service-table td.acct, .full-service-table td.amc { text-align:left; width:100%; }
+              .broker-cell { flex-direction:column; align-items:flex-start; gap:6px; }
+              .full-service-footer { text-align:left; }
+            }
+          </style>
+
+          <table class="full-service-table" role="table" aria-label="Full-service brokers comparison">
+            <thead>
+              <tr>
+                <th scope="col">Broker</th>
+                <th scope="col" class="acct">Acct Opening</th>
+                <th scope="col" class="amc">Demat AMC</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr class="row-yellow">
+                <td>
+                  <div class="broker-cell">
+                    <div class="broker-info">
+                      <span class="broker-name">Angel One</span>
+                      <a class="open-pill btn-green" href="#" role="button" aria-label="Open Angel One account">Open Account</a>
+                    </div>
+                  </div>
+                </td>
+                <td class="acct"><span class="muted">Rs 0 (Free)</span></td>
+                <td class="amc"><span class="muted">Rs 240</span></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="broker-cell">
+                    <div class="broker-info">
+                      <span class="broker-name">Motilal Oswal</span>
+                      <a class="open-pill btn-blue" href="#" role="button" aria-label="Open Motilal Oswal account">Open Account</a>
+                    </div>
+                  </div>
+                </td>
+                <td class="acct"><span class="muted">Rs 0 (Free)</span></td>
+                <td class="amc"><span class="muted">Rs 199 <small style="display:block;color:#444;font-weight:600"> (Free for 1st Year)</small></span></td>
+              </tr>
+
+              <tr class="row-gray">
+                <td>
+                  <div class="broker-cell">
+                    <div class="broker-info">
+                      <span class="broker-name">Kotak Securities</span>
+                      <a class="open-pill btn-cyan" href="#" role="button" aria-label="Open Kotak Securities account">Open Account</a>
+                    </div>
+                  </div>
+                </td>
+                <td class="acct"><span class="muted">Rs 0 (Free)</span></td>
+                <td class="amc"><span class="muted">Rs 600</span></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="broker-cell">
+                    <div class="broker-info">
+                      <span class="broker-name">ICICIdirect</span>
+                      <a class="open-pill btn-blue" href="#" role="button" aria-label="Open ICICIdirect account">Open Account</a>
+                    </div>
+                  </div>
+                </td>
+                <td class="acct"><span class="muted">Rs 0 (Free)</span></td>
+                <td class="amc"><span class="muted">For Individual account: Rs. 700 p.a.</span></td>
+              </tr>
+
+              <tr class="row-gray">
+                <td>
+                  <div class="broker-cell">
+                    <div class="broker-info">
+                      <span class="broker-name">HDFC Securities</span>
+                      <a class="open-pill btn-blue" href="#" role="button" aria-label="Open HDFC Securities account">Open Account</a>
+                    </div>
+                  </div>
+                </td>
+                <td class="acct"><span class="muted">Rs 999</span></td>
+                <td class="amc"><span class="muted">Rs 750</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="full-service-footer">
+            <a href="#" aria-label="Top 10 Full-service Brokers">Top 10 Full-service Brokers ...</a>
+          </div>
+        </div>
+
+        <div class="card alerts-card" aria-labelledby="alerts-title">
+          <h3 id="alerts-title" style="margin-bottom:8px;">IPO News Alerts</h3>
+
+          <style>
+            /* Alerts card styles (inserted locally to avoid global changes) */
+            .alerts-card { padding:12px 14px; max-width:100%; }
+            .alerts-list { list-style:none; margin:6px 0 0 0; padding:0; font-size:0.98rem; color:#222; }
+            .alerts-list .item { padding:10px 6px; border-top:1px solid #eee; display:block; }
+            .alerts-list .item:first-child { border-top:0; }
+
+            /* toggle row */
+            .alerts-list .toggle {
+              display:flex;
+              align-items:center;
+              gap:12px;
+              width:100%;
+              background:transparent;
+              border:0;
+              padding:6px 8px;
+              text-align:left;
+              font-weight:700;
+              color:#111;
+              cursor:pointer;
+              border-radius:4px;
+              font-size:0.98rem;
+            }
+            .alerts-list .toggle:focus { outline:2px solid rgba(11,87,208,0.15); outline-offset:2px; }
+
+            /* plus/minus icon on the left */
+            .alerts-list .toggle::before{
+              content: "＋";
+              display:inline-flex;
+              align-items:center;
+              justify-content:center;
+              width:20px;
+              height:20px;
+              border-radius:50%;
+              font-weight:900;
+              color:#222;
+              background:transparent;
+              border:2px solid transparent;
+              transition:transform .15s ease, background .15s ease;
+            }
+            .alerts-list .item.open .toggle::before{
+              content: "—";
+              transform:translateY(-1px);
+              color:#111;
+            }
+
+            /* expanded children */
+            .alerts-list .children { margin-top:8px; padding-left:30px; display:none; }
+            .alerts-list .item.open .children { display:block; }
+
+            /* timeline / marker for child */
+            .alerts-list .timeline {
+              display:flex;
+              align-items:flex-start;
+              gap:10px;
+            }
+            .alerts-list .dot {
+              width:10px;
+              height:10px;
+              background:#d6b973; /* beige / gold tone like image */
+              border-radius:2px;
+              margin-top:6px;
+              box-shadow:0 0 0 2px rgba(214,185,115,0.06);
+            }
+            .alerts-list .line {
+              width:2px;
+              background:#e7d7b0;
+              margin-left:4px;
+              margin-right:8px;
+              height:100%;
+            }
+            .alerts-list .child-text {
+              color:#333;
+              line-height:1.5;
+              font-weight:600;
+            }
+
+            /* compact look for collapsed items (muted) */
+            .alerts-list .toggle.collapsed { color:#333; font-weight:600; }
+
+            /* small responsive tweak */
+            @media (max-width:820px){
+              .alerts-card { padding:10px 12px; }
+              .alerts-list .toggle { gap:8px; font-size:0.95rem; }
+            }
+          </style>
+
+          <ul class="alerts-list" role="list" aria-label="IPO alerts list">
+            <li class="item open" role="listitem">
+              <button class="toggle" aria-expanded="true" aria-controls="children-1">
+                <span>Sunday, October 26, 2025</span>
+              </button>
+
+              <div id="children-1" class="children" role="region" aria-label="Events for Sunday, October 26, 2025">
+                <div class="timeline" style="align-items:flex-start;">
+                  <div style="display:flex;flex-direction:column;align-items:center;">
+                    <div class="dot" aria-hidden="true"></div>
+                    <div class="line" style="height:36px;"></div>
+                  </div>
+                  <div class="child-text">Safecure IPO opens on Wednesday, October 29, 2025</div>
+                </div>
+              </div>
+            </li>
+
+            <li class="item" role="listitem">
+              <button class="toggle collapsed" aria-expanded="false" aria-controls="children-2">
+                <span>Friday, October 24, 2025</span>
+              </button>
+            </li>
+
+            <li class="item" role="listitem">
+              <button class="toggle collapsed" aria-expanded="false" aria-controls="children-3">
+                <span>Thursday, October 23, 2025</span>
+              </button>
+            </li>
+
+            <li class="item" role="listitem">
+              <button class="toggle collapsed" aria-expanded="false" aria-controls="children-4">
+                <span>Wednesday, October 22, 2025</span>
+              </button>
+            </li>
+
+            <li class="item" role="listitem">
+              <button class="toggle collapsed" aria-expanded="false" aria-controls="children-5">
+                <span>Tuesday, October 21, 2025</span>
+              </button>
+            </li>
+
+            <li class="item" role="listitem">
+              <button class="toggle collapsed" aria-expanded="false" aria-controls="children-6">
+                <span>Monday, October 20, 2025</span>
+              </button>
+            </li>
+          </ul>
+
+          <!-- Note: keep the above markup static or add small component logic to toggle .open on click.
+               If you want an accessible interactive behavior without Angular now, below tiny script toggles open state.
+               Remove if you'll wire up via Angular component methods. -->
+          <script>
+            (function(){
+              // lightweight progressive enhancement only if run in the browser
+              try{
+                const card = document.currentScript?.previousElementSibling || null;
+                const toggles = (card || document).querySelectorAll('.alerts-list .toggle');
+                toggles.forEach(btn=>{
+                  btn.addEventListener('click', ()=> {
+                    const li = btn.closest('.item');
+                    if(!li) return;
+                    const isOpen = li.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', String(isOpen));
+                    btn.classList.toggle('collapsed', !isOpen);
+                  });
+                });
+              }catch(e){}
+            })();
+          </script>
+        </div>
+
+        <div class="card ebooks-card" aria-labelledby="ebooks-title">
+          <h3 id="ebooks-title">eBooks (Learn IPO, RI, NCD)</h3>
+          <div class="small">Introduction to IPO · Buyback · SME Guide</div>
+
+          <style>
+            /* scoped styles for ebooks card to match the provided image */
+            .ebooks-card { padding:12px 14px; }
+            .ebooks-card .ebook-sections { margin-top:12px; }
+            .ebooks-card .section {
+              display:block;
+              padding:10px 12px 6px 18px;
+              margin:12px 0;
+              border-left:4px solid #d6b973; /* beige/gold accent like image */
+              background:transparent;
+              border-radius:2px;
+            }
+            .ebooks-card .section-head {
+              font-weight:700;
+              font-size:1.05rem;
+              margin-bottom:8px;
+              color:#111;
+            }
+
+            .ebooks-card .section-list { list-style:none; margin:0; padding:0; font-size:0.95rem; color:#333; }
+            .ebooks-card .section-list li {
+              display:flex;
+              align-items:center;
+              justify-content:space-between;
+              padding:12px 0;
+              border-top:1px solid #eee;
+              gap:12px;
+            }
+            .ebooks-card .section-list li:first-child { border-top:0; }
+            .ebooks-card .section-list a { color:#222; text-decoration:none; font-weight:600; display:block; width:100%; }
+            .ebooks-card .section-list .meta { color:#666; font-weight:600; margin-left:auto; white-space:nowrap; }
+
+            /* numbering on left */
+            .ebooks-card .num { color:#666; margin-right:10px; min-width:26px; text-align:left; font-weight:700; }
+
+            .ebooks-card .show-more {
+              display:inline-flex;
+              align-items:center;
+              gap:6px;
+              margin-top:8px;
+              color:#0b57d0;
+              text-decoration:underline;
+              font-weight:600;
+              font-size:0.95rem;
+            }
+
+            @media (max-width:820px) {
+              .ebooks-card .section { padding-left:12px; }
+              .ebooks-card .num { min-width:20px; }
+            }
+          </style>
+
+          <div class="ebook-sections">
+            <section class="section" aria-labelledby="sec-intro-ipo">
+              <div id="sec-intro-ipo" class="section-head">Introduction to IPO</div>
+              <ul class="section-list" role="list" aria-label="Introduction to IPO items">
+                <li role="listitem">
+                  <span style="display:flex;align-items:center;">
+                    <span class="num">1.</span>
+                    <a href="#" aria-label="IPO Basics">IPO Basics</a>
+                  </span>
+                </li>
+
+                <li role="listitem">
+                  <span style="display:flex;align-items:center;">
+                    <span class="num">2.</span>
+                    <a href="#" aria-label="IPO Eligibility">IPO Eligibility</a>
+                  </span>
+                </li>
+
+                <li role="listitem">
+                  <span style="display:flex;align-items:center;">
+                    <span class="num">3.</span>
+                    <a href="#" aria-label="IPO Pricing">IPO Pricing</a>
+                  </span>
+                </li>
+              </ul>
+
+              <a class="show-more" href="#" aria-expanded="false">Show More <span class="caret" aria-hidden="true">▾</span></a>
+            </section>
+
+            <section class="section" aria-labelledby="sec-buyback">
+              <div id="sec-buyback" class="section-head">Buyback of Shares</div>
+              <ul class="section-list" role="list" aria-label="Buyback items">
+                <li role="listitem">
+                  <span style="display:flex;align-items:center;">
+                    <span class="num">1.</span>
+                    <a href="#" aria-label="Introduction to Buyback">Introduction to Buyback of shares</a>
+                  </span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="section" aria-labelledby="sec-sme-guide">
+              <div id="sec-sme-guide" class="section-head">SME IPO Guide for companies</div>
+              <ul class="section-list" role="list" aria-label="SME IPO guide items">
+                <li role="listitem">
+                  <span style="display:flex;align-items:center;">
+                    <span class="num">1.</span>
+                    <a href="#" aria-label="Ways to raise funds">Ways to raise funds for business</a>
+                  </span>
+                </li>
+
+                <li role="listitem">
+                  <span style="display:flex;align-items:center;">
+                    <span class="num">2.</span>
+                    <a href="#" aria-label="SME IPO Introduction">SME IPO Introduction</a>
+                  </span>
+                </li>
+
+                <li role="listitem">
+                  <span style="display:flex;align-items:center;">
+                    <span class="num">3.</span>
+                    <a href="#" aria-label="SME Exchanges in India">SME Exchanges in India</a>
+                  </span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="card full">
+          <h3>Popular Articles & Tutorials</h3>
+          <style>
+            .articles-grid { 
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 24px;
+              margin-top: 14px;
+            }
+            .article-section h4 {
+              font-size: 1.1rem;
+              color: #111;
+              margin: 0 0 12px 0;
+            }
+            .article-list {
+              list-style: none;
+              margin: 0;
+              padding: 0;
+            }
+            .article-list li {
+              border-bottom: 1px solid #eee;
+              padding: 10px 0;
+            }
+            .article-list li:last-child {
+              border-bottom: none;
+            }
+            .article-list a {
+              color: #137;
+              text-decoration: none;
+              font-size: 0.95rem;
+              display: block;
+            }
+          </style>
+
+          <div class="articles-grid">
+            <div class="article-section">
+              <h4>Stock Brokers Articles</h4>
+              <ul class="article-list">
+                <li>
+                  <a href="#">Zerodha Account Closure Process, Charges, Deactivation - Explained</a>
+                </li>
+                <li>
+                  <a href="#">Trading Account Transfer Explained (Change Brokerage Account)</a>
+                </li>
+                <li>
+                  <a href="#">Zerodha Minor Account Explained</a>
+                </li>
+                <li>
+                  <a href="#">Zerodha BTST Explained (Charges, Margin Penalty, Brokerage)</a>
+                </li>
+                <li>
+                  <a href="#">Zerodha LTP (Last Traded Price) Explained</a>
+                </li>
+                <li>
+                  <a href="#">Zerodha Contract Note Explained</a>
+                </li>
+                <li>
+                  <a href="#">Zerodha Commodity Trading Review</a>
+                </li>
+                <li>
+                  <a href="#">Zerodha Streak Review - Algo Trading for Retail Investors</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="article-section">
+              <h4>IPO Tutorials</h4>
+              <ul class="article-list">
+                <li>
+                  <a href="#">How to check IPO allotment status</a>
+                </li>
+                <li>
+                  <a href="#">What is IPO GMP (Grey Market Premium)</a>
+                </li>
+                <li>
+                  <a href="#">What is Circuit Filter in Stock Market</a>
+                </li>
+                <li>
+                  <a href="#">What is Book Building Process in IPO</a>
+                </li>
+                <li>
+                  <a href="#">What is Share Buyback</a>
+                </li>
+                <li>
+                  <a href="#">What is Follow on Public Offer (FPO)</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card full">
+          <h3>SME IPO analysis reports by IPOPlatform.com</h3>
+          
+          <style>
+            .analysis-sections { margin-top: 16px; }
+            .analysis-section {
+              margin-bottom: 20px;
+              padding-left: 24px;
+              position: relative;
+            }
+            .analysis-section::before {
+              content: '';
+              position: absolute;
+              left: 0;
+              top: 4px;
+              width: 12px;
+              height: 12px;
+              border: 2px solid #85a665;
+              border-radius: 2px;
+              transform: rotate(45deg);
+            }
+            .analysis-title {
+              color: #222;
+              font-size: 1.05rem;
+              font-weight: 600;
+              margin-bottom: 6px;
+            }
+            .analysis-desc {
+              color: #666;
+              font-size: 0.95rem;
+              line-height: 1.5;
+            }
+          </style>
+
+          <div class="analysis-sections">
+            <section class="analysis-section">
+              <h4 class="analysis-title">Sector Analysis</h4>
+              <p class="analysis-desc">SME IPOs by Sector - Analyse SME IPOs by various sectors, find location, date, etc. for IPOs.</p>
+            </section>
+
+            <section class="analysis-section">
+              <h4 class="analysis-title">SME Merchant Bankers' Review</h4>
+              <p class="analysis-desc">Detailed review of SME Merchant bankers, including IPOs handled and performance.</p>
+            </section>
+
+            <section class="analysis-section">
+              <h4 class="analysis-title">SME Anchor Investors' Review</h4>
+              <p class="analysis-desc">Detailed review of SME Anchor Investors, their investments, and returns.</p>
+            </section>
+          </div>
+
+          <h3 style="margin-top: 24px;">Comparison Tools</h3>
+
+          <div class="analysis-sections">
+            <section class="analysis-section">
+              <h4 class="analysis-title">Compare SME IPO Merchant Bankers</h4>
+              <p class="analysis-desc">Side-by-side comparison of SME Merchant Bankers and their performance.</p>
+            </section>
+          </div>
+        </div>
+        
+
+        
+        
+      </div>
+    </section>
+
+    <!-- Right sidebar (ads / quick links) -->
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="ad"><strong>Ad / Promotion</strong><div style="font-size:0.85rem;color:#555">Open a demat account — Free delivery</div></div>
+      <div class="ad"><strong>Broker Offer</strong><div style="font-size:0.85rem;color:#555">Zerodha — Brokerage benefits</div></div>
+      <div class="ad"><strong>Angel One</strong><div style="font-size:0.85rem;color:#555">Flat ₹15 per order</div></div>
+      <div class="ad"><strong>Research</strong><div style="font-size:0.85rem;color:#555">Latest IPO reports</div></div>
+      <div class="ad"><strong>Download App</strong><div style="font-size:0.85rem;color:#555">Get alerts on mobile</div></div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>CONTACT US</h4>
+      <p>
+        <a href="#">info@myipowatch.in</a>
+      </p>
+    </div>
+    <div>
+      <h4>SITEMAP</h4>
+      <p>
+        <a href="#">Zerodha (₹20 per Trade)</a>
+        <a href="#">Angel One (₹20 per Trade)</a> 
+        <a href="#">Kotak Securities (₹10 per Trade)</a>
+        <a href="#">Motilal Oswal</a>
+      </p>
+    </div>
+    <div>
+      <h4>ADVERTISE WITH US</h4>
+      <p>
+        <a href="#">Prostocks (₹899 Unlimited)</a>
+      </p>
+    </div>
+    <div>
+      <h4>ABOUT US</h4>
+      <p>
+        <a href="#">Zerodha Vs Upstox</a>
+        <a href="#">Nuvama Vs Zerodha</a>
+        <a href="#">Zerodha Vs 5Paisa</a>
+        <a href="#">Zerodha Vs ProStocks</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<!-- Our Websites footer section -->
+<footer role="contentinfo" class="websites" style="margin-top:0">
+  <div class="footer-wrap">
+    <div class="footer-inner">
+      <h3>Our Websites</h3>
+      
+      <div class="links">
+        <a href="https://www.investorgain.com">www.investorgain.com</a>
+        <a href="https://www.IPOPlatform.com">www.IPOPlatform.com</a>
+        <a href="https://www.CompareShareBrokers.com">www.CompareShareBrokers.com</a>
+        <div class="quick-links">
+          <a href="#">Compare Stock Brokers</a>
+          <a href="#">IPO Consulting</a>
+          <a href="#">Best Stock Broker Reviews</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#" class="disclaimer">Disclaimer and Privacy Statement</a>
+        <div class="copyright">© 2025 Chittorgarh Infotech Pvt Ltd. All Rights Reserved.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* Our websites footer styles */
+.footer-wrap { border-top:1px solid #eaeaea; background:#f7f9fb; margin-top:20px; }
+.footer-inner { max-width:1180px; margin:0 auto; padding:22px 14px; }
+.footer-inner h3 { margin:0 0 18px 0; color:#111; font-size:1.2rem; }
+
+.links { display:flex; flex-direction:column; gap:8px; }
+.links a { color:#0b57d0; text-decoration:none; font-weight:600; font-size:0.95rem; }
+.links a:hover { text-decoration:underline; }
+
+.quick-links { margin-top:12px; display:flex; gap:14px; }
+.quick-links a { color:#222; font-weight:600; }
+
+.footer-bottom { margin-top:20px; padding-top:16px; border-top:1px solid #eaeaea; }
+.disclaimer { color:#222; text-decoration:none; font-weight:600; font-size:0.9rem; }
+.copyright { margin-top:6px; color:#666; font-size:0.85rem; }
+
+@media (max-width:600px) {
+  .quick-links { flex-direction:column; gap:8px; }
+}
+</style>
+
+<!-- keep router outlet for routed views -->
+<router-outlet></router-outlet>
